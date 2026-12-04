@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.5
+
+- Start dbus, avahi and cupsd only once (s6-rc services only), refs issues/8.
+- Fix cupsd not starting when `require_auth_on_admin` is false.
+
 ## 1.4.4
 
 - Making /etc/cups persistent and a volume.
