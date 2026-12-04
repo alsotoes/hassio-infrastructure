@@ -6,5 +6,5 @@ until [ -e /var/run/avahi-daemon/socket ]; do
   sleep 1s
 done
 
-cupsd -f
+exec cupsd -f
 
