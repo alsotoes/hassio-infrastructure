@@ -2,4 +2,6 @@
 
 bashio::log.info "Starting DBUS daemon from S6"
 
-dbus-daemon --system --nofork
+# No pid file: s6 supervises the daemon, and a pid file left behind by a
+# crashed instance makes the restart fail with "The pid file ... exists".
+exec dbus-daemon --system --nofork --nopidfile

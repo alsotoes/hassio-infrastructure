@@ -55,7 +55,6 @@ CONF
 else
   cat >> /etc/cups/cupsd.conf <<CONF
   AuthType None
-  Require All Granted
 CONF
 fi
 
