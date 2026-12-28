@@ -43,6 +43,17 @@ etcd is a distributed reliable key-value store for the most critical data of a d
 
 [etcd addon documentation](https://github.com/alsotoes/hassio-infrastructure/blob/main/etcd/README.md)
 
+### &#10003; [Garage S3 Storage](https://github.com/alsotoes/hassio-infrastructure/blob/main/garage)
+
+![Supports amd64 Architecture][amd64-shield]
+![Supports aarch64 Architecture][aarch64-shield]
+![Supports armv7 Architecture][armv7-shield]
+![Supports armhf Architecture][armhf-shield]
+
+S3-compatible distributed object storage for Home Assistant, powered by Garage. Supports single-node and multi-node cluster modes with replication.
+
+[Garage S3 Storage documentation](https://github.com/alsotoes/hassio-infrastructure/blob/main/garage/README.md)
+
 ## License
 
 GNU GENERAL PUBLIC [LICENSE](LICENSE.md) Version 3

@@ -1,0 +1,21 @@
+#!/command/with-contenv bash
+# shellcheck shell=bash
+
+# Source environment variables
+# shellcheck source=/dev/null
+source /etc/services.d/garage/run.env
+
+# Garage reads config from GARAGE_CONFIG environment variable
+export GARAGE_CONFIG
+export GARAGE_DEFAULT_ACCESS_KEY
+export GARAGE_DEFAULT_SECRET_KEY
+export GARAGE_DEFAULT_BUCKET
+
+# Build command
+CMD="/usr/local/bin/garage server"
+
+if [ "${GARAGE_MODE}" = "single-node" ]; then
+    CMD="${CMD} --single-node --default-bucket"
+fi
+
+exec ${CMD}
