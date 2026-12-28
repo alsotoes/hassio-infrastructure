@@ -50,7 +50,7 @@ etcd is a distributed reliable key-value store for the most critical data of a d
 ![Supports armv7 Architecture][armv7-shield]
 ![Supports armhf Architecture][armhf-shield]
 
-S3-compatible distributed object storage for Home Assistant, powered by Garage. Supports single-node and multi-node cluster modes with replication and includes the built-in Garage web admin UI embedded in Home Assistant via ingress.
+S3-compatible distributed object storage for Home Assistant, powered by Garage v2.6.0. Supports single-node and multi-node cluster modes with replication and includes the built-in Garage web admin UI embedded in Home Assistant via ingress.
 
 [Garage S3 Storage documentation](https://github.com/alsotoes/hassio-infrastructure/blob/main/garage/README.md)
 

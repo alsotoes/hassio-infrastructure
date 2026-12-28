@@ -12,6 +12,8 @@
 
 S3-compatible distributed object storage for Home Assistant, powered by [Garage](https://garagehq.deuxfleurs.fr/).
 
+**Bundled Garage version:** `v2.6.0`
+
 ## About
 
 Garage is a lightweight, self-hosted S3-compatible object storage system designed for small to medium deployments. It supports clustering, replication, and multi-node configurations with high availability.
