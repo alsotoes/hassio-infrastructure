@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.5
+
+- Add: Scheduled etcd snapshots with validation, retention, and configurable options
+- Add: Writable `/backup` mapping and documented restore procedure
+- Fix: Detect etcd 3.6 member directory at `/data/member`
+- Security: Protect snapshot files (`600`) and snapshot directory (`700`)
+
 ## 0.1.4
 
 - Disable: AppArmor security profile to resolve startup issues

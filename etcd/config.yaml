@@ -1,6 +1,6 @@
 ---
 name: etcd Server
-version: "0.1.4"
+version: "0.1.5"
 slug: etcd
 description: A distributed, reliable key-value store for the most critical data of a distributed system
 url: https://github.com/alsotoes/hassio-infrastructure/tree/main/etcd
@@ -19,3 +19,15 @@ apparmor: false
 map:
   - type: data
     read_only: false
+  - type: backup
+    read_only: false
+options:
+  snapshot_enabled: true
+  snapshot_interval_hours: 6
+  snapshot_retention: 14
+  snapshot_dir: /data/snapshots
+schema:
+  snapshot_enabled: bool
+  snapshot_interval_hours: int(1,168)
+  snapshot_retention: int(1,365)
+  snapshot_dir: str

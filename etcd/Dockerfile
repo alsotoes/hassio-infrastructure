@@ -14,8 +14,10 @@ RUN if [ "${ARCH}" == "aarch64" ]; then export ARCH="arm64"; fi && mkdir -p /tmp
     chmod +x /usr/local/bin/etcd /usr/local/bin/etcdctl /usr/local/bin/etcdutl && \
     rm -rf /tmp/*
 
+RUN apk add --no-cache jq
+
 COPY rootfs /
-RUN chmod +x /run.sh
+RUN chmod +x /run.sh /snapshot.sh
 
 WORKDIR /
 EXPOSE 2379/tcp 2380/tcp
