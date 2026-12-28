@@ -1,6 +1,6 @@
 ---
 name: Garage S3 Storage
-version: "0.1.12"
+version: "0.2.0"
 slug: garage
 description: S3-compatible distributed object storage for Home Assistant
 url: https://github.com/alsotoes/hassio-infrastructure/tree/main/garage
@@ -19,10 +19,14 @@ ports:
 ports_description:
   3900/tcp: "S3 API endpoint"
   3901/tcp: "RPC cluster communication"
-  3902/tcp: "S3 Web console"
-  3903/tcp: "Admin/metrics API"
-webui: "http://[HOST]:[PORT:3902]/"
-ingress: false
+  3902/tcp: "S3 static website hosting"
+  3903/tcp: "Admin API / Web Admin UI"
+webui: "http://[HOST]:[PORT:3903]/ui/"
+ingress: true
+ingress_port: 8099
+ingress_entry: /ui/
+panel_title: "Garage S3 Storage"
+panel_icon: mdi:garage
 map:
   - data:rw
 apparmor: false

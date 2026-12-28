@@ -18,8 +18,9 @@ Garage is a lightweight, self-hosted S3-compatible object storage system designe
 
 This addon provides:
 - **S3 API** (port 3900) - Compatible with AWS S3 SDKs, restic, rclone, etc.
-- **S3 Web UI** (port 3902) - Browser-based bucket/object management via Home Assistant ingress
-- **Admin API** (port 3903) - Cluster management and metrics (internal only)
+- **Web Admin UI** (port 3903, embedded in the Home Assistant sidebar via ingress) - Cluster status, layout, buckets, access keys, and maintenance
+- **Admin API** (port 3903) - Cluster management and metrics
+- **S3 static website hosting** (port 3902) - Serve bucket websites via virtual-hosted-style routing
 - **RPC** (port 3901) - Inter-node communication for clustering
 
 ## Installation
@@ -38,7 +39,7 @@ This addon provides:
 | `mode` | `single-node` | Deployment mode: `single-node` or `cluster` |
 | `s3_region` | `garage` | S3 region name (use `us-east-1` for Synology HyperBackup) |
 | `s3_root_domain` | `.s3.garage.local` | S3 API domain suffix |
-| `s3_web_root_domain` | `.web.garage.local` | S3 Web UI domain suffix |
+| `s3_web_root_domain` | `.web.garage.local` | S3 static website domain suffix |
 | `log_level` | `info` | Log level: `debug`, `info`, `warn`, `error` |
 
 ### Storage Options
@@ -59,8 +60,8 @@ This addon provides:
 | `rpc_bind_addr` | `[::]:3901` | RPC listen address |
 | `rpc_public_addr` | `` | Public RPC address (auto-detected if empty, required for cluster) |
 | `s3_api_bind_addr` | `[::]:3900` | S3 API listen address |
-| `s3_web_bind_addr` | `[::]:3902` | S3 Web UI listen address |
-| `admin_bind_addr` | `[::]:3903` | Admin API listen address |
+| `s3_web_bind_addr` | `[::]:3902` | S3 static website hosting listen address |
+| `admin_bind_addr` | `[::]:3903` | Admin API and Web Admin UI listen address |
 
 ### Security (Auto-generated on first run)
 
@@ -70,7 +71,7 @@ This addon provides:
 | `admin_token` | Admin API token (base64) |
 | `metrics_token` | Metrics API token (base64) |
 
-**Secrets are auto-generated on first start and persisted to `/data/garage-secrets.env`.** You can override them by setting the options above.
+**Secrets are auto-generated on first start and persisted to `/data/garage-secrets.env`.** You can override them by setting the options above. The `admin_token` value is used to log in to the Web Admin UI and as the Admin API bearer token.
 
 ### Cluster Mode
 
@@ -88,9 +89,34 @@ bootstrap_peers:
 
 ## Usage
 
-### S3 Web UI
+### Web Admin UI
 
-Garage's web UI uses **virtual-hosted-style routing** (subdomain per bucket). It does NOT work via direct IP access (`http://ip:3902/` returns 404).
+Garage v2.6.0 includes the official built-in web administration UI. The addon
+serves it through Home Assistant ingress so it is embedded in the Home
+Assistant sidebar as the **Garage S3 Storage** panel.
+
+- **Home Assistant sidebar (ingress):** open the **Garage S3 Storage** panel
+  (enable **Show in sidebar** on the add-on page if it is hidden).
+- **Direct access:** `http://<home-assistant-host>:3903/` (redirects to `/ui/`).
+- **Login token:** use the `admin_token` value from `/data/garage-secrets.env`
+  or from the `admin_token` addon option.
+
+Home Assistant ingress handles Home Assistant authentication, but Garage still
+requires its own admin token login. The built-in UI covers cluster status,
+layout, nodes, buckets, access keys, admin tokens, and maintenance tasks. It is
+not an S3 file/object browser; use an S3 client for object operations.
+
+Security note: the admin port uses plain HTTP and sends the bearer token with
+every request. Do not expose port `3903` to the internet. Access it through
+Home Assistant's ingress, a VPN, or an HTTPS reverse proxy, and prefer scoped,
+expiring admin tokens created with `garage admin-token create` over the master
+admin token.
+
+### S3 Static Websites
+
+Garage's port `3902` web server serves static websites using
+**virtual-hosted-style routing** (subdomain per bucket). It is not the admin
+UI and does NOT work via direct IP access (`http://ip:3902/` returns 404).
 
 **Access methods:**
 
@@ -100,7 +126,7 @@ Garage's web UI uses **virtual-hosted-style routing** (subdomain per bucket). It
 | **Reverse proxy** | `https://storage.yourdomain.com/` | Proxy rewrites `Host` header to `mybucket.web.garage.local` |
 | **Local testing** | `http://homeassistant.local:3902/` | mDNS + `/etc/hosts` entry for `*.web.garage.local` |
 
-**To use the web UI:**
+**To use static website hosting:**
 1. Create a bucket via S3 API (rclone, AWS CLI, etc.)
 2. Enable static website hosting on the bucket: `garage bucket website mybucket --index index.html`
 3. Upload `index.html` to the bucket
@@ -193,11 +219,15 @@ Use Home Assistant's backup addon or manually copy the `/data` directory.
 
 ## Upgrading
 
-1. Stop the addon
-2. Update to new version
-3. Start the addon
+1. Back up `/data` (or use Home Assistant's backup), especially before
+   upgrading Garage across versions.
+2. Stop the addon
+3. Update to new version
+4. Start the addon
 
-Garage handles schema migrations automatically.
+Upgrading from Garage v2.4.1 to v2.6.0 is a minor v2 upgrade; Garage handles
+v2 minor upgrades automatically. Verify cluster health in the Web Admin UI or
+with `garage status` after upgrading.
 
 ## Troubleshooting
 
@@ -215,7 +245,9 @@ The addon includes a health check on the S3 API endpoint (`/health`).
 
 **S3 client connection refused** - Check firewall, ensure port 3900 is accessible.
 
-**Web UI returns 404** - Garage web UI uses virtual-hosted-style (subdomain per bucket). Direct IP access (`http://ip:3902/`) returns 404. Use `http://bucket.web.garage.local:3902/` with proper DNS/proxy, or configure reverse proxy to rewrite `Host` header.
+**Static website returns 404 on port 3902** - S3 static website hosting uses virtual-hosted-style (subdomain per bucket). Direct IP access (`http://ip:3902/`) returns 404. Use `http://bucket.web.garage.local:3902/` with proper DNS/proxy, or configure reverse proxy to rewrite `Host` header.
+
+**Web Admin UI** - Use the sidebar panel or `http://<ha-host>:3903/` and log in with the `admin_token` from `/data/garage-secrets.env`.
 
 ## Links
 
