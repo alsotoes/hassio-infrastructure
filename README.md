@@ -29,7 +29,7 @@ https://github.com/alsotoes/hassio-infrastructure
 ![Supports aarch64 Architecture][aarch64-shield] 
 ![Supports arm64 Architecture][arm64-shield]
 
-CUPS is a modular printing system for Unix-like computer operating systems which allows a computer to act as a print server.
+CUPS is a modular printing system for Unix-like computer operating systems which allows a computer to act as a print server. Includes the CUPS web admin UI embedded in Home Assistant via ingress.
 
 [cups addon documentation](https://github.com/alsotoes/hassio-infrastructure/blob/main/cups/README.md)
 

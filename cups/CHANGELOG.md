@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Add: Embedded CUPS Web Admin UI in the Home Assistant sidebar via ingress
+- Fix: Allow local nginx ingress proxy from 127.0.0.1 in CUPS access rules
+- Fix: Remove invalid CUPS `Require All Granted` directive when admin auth is disabled
+
 ## 1.4.4
 
 - Making /etc/cups persistent and a volume.

@@ -30,6 +30,7 @@ RUN apt-get update && \
         whois \
         wget \
         expect \
+        nginx \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
@@ -59,7 +60,8 @@ RUN chmod 0755 /etc/cont-init.d/05-cups-data \
     /etc/cont-init.d/30-cups-web \
     /etc/services.d/dbus/run \
     /etc/services.d/avahi/run \
-    /etc/services.d/cupsd/run
+    /etc/services.d/cupsd/run \
+    /etc/services.d/cups-ingress/run
 
 # Add user and disable sudo password checking
 RUN useradd \

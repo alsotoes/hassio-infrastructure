@@ -1,0 +1,14 @@
+#!/usr/bin/with-contenv bashio
+# shellcheck shell=bash
+
+set -euo pipefail
+
+PORT="$(bashio::addon.ingress_port)"
+if [ -z "${PORT}" ] || [ "${PORT}" = "null" ] || [ "${PORT}" = "0" ]; then
+    bashio::log.warning "Unable to determine ingress port, using 8099"
+    PORT=8099
+fi
+
+bashio::log.info "Starting CUPS ingress proxy on port ${PORT}"
+sed "s/__INGRESS_PORT__/${PORT}/" /etc/nginx/cups-ingress.conf > /run/cups-ingress.conf
+exec /usr/sbin/nginx -c /run/cups-ingress.conf -g 'daemon off;'

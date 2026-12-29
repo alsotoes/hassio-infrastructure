@@ -15,6 +15,27 @@
 CUPS is a modular printing system for Unix-like computer operating systems which allows a computer to act as a print server.
 The standards-based, open source printing system developed by Apple for iOS®, iPadOS®, and macOS®. CUPS uses IPP Everywhere™ to support printing to local and network printers.
 
+## Web Admin UI
+
+The CUPS web administration interface is embedded in the Home Assistant sidebar
+via addon ingress as the **CUPS Print Server** panel (enable **Show in sidebar**
+on the add-on page if hidden). It is also reachable directly at
+`http://<home-assistant-host>:631/`.
+
+- Requires `enable_web_admin: true` (default).
+- Direct access remains available on port `631` as a fallback.
+- `require_auth_on_admin: false` is recommended for ingress. When enabled, CUPS
+  may show a browser Basic auth prompt; direct port `631` is the fallback if
+  authentication does not behave as expected.
+- `/admin/conf` always requires a CUPS `@SYSTEM` user.
+- CUPS listens on the host network (`host_network: true`); restrict access with
+  `admin_allow_subnets` and do not expose port `631` to the internet.
+
+The addon runs a local nginx ingress proxy on the Supervisor-assigned ingress
+port, allows only Home Assistant ingress and loopback, rewrites CUPS absolute
+links/redirects for the ingress path, and keeps CUPS accessible to the proxy
+from `127.0.0.1`.
+
 ## Important
 I added and tested Samsung suppport by using [suld](https://www.bchemnet.com/suldr/suld.html) and I got ppd file from [HP support page](https://support.hp.com/ee-en/drivers/samsung-xpress-sl-m2020-laser-printer-series/16462592).
 First commit from this dir is a fork from [here](https://github.com/zajac-grzegorz/homeassistant-addon-cups-airprint/commit/33829052e4ddf006c15060c65cad6a1c2f0f280d).

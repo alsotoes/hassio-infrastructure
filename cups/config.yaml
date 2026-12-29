@@ -2,12 +2,18 @@
 name: CUPS Print Server
 slug: cupsik
 description: "CUPS printing system with Avahi for AirPrint/IPP and Web Admin"
-version: "1.4.4"
+version: "1.5.0"
 arch:
   - aarch64
 startup: services
 host_network: true
 init: false
+webui: "http://[HOST]:631/"
+ingress: true
+ingress_port: 0
+ingress_entry: /
+panel_title: "CUPS Print Server"
+panel_icon: mdi:printer
 map:
   - config:rw
   - share:rw
