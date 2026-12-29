@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1
+
+- Fix: Use valid `webui` port substitution so the add-on loads in Home Assistant store
+- Fix: Remove explicit `ingress_entry` to use the default ingress root
+
 ## 1.5.0
 
 - Add: Embedded CUPS Web Admin UI in the Home Assistant sidebar via ingress
