@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.2
+
+- Fix: Update Samsung SULDR keyring download to version 4 (old `_2_all.deb` URL returns 404)
+
 ## 1.5.1
 
 - Fix: Use valid `webui` port substitution so the add-on loads in Home Assistant store
