@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.3
+
+- Fix: Use relative nginx redirects (`absolute_redirect off`) so ingress stays inside Home Assistant instead of redirecting browsers directly to the ingress port (403)
+- Fix: `admin_allow_subnets` parsing (remove jq parse error and honor configured subnets)
+- Fix: Remove duplicate s6-overlay service definitions that started avahi/dbus twice and spammed `Daemon already running`
+
 ## 1.5.2
 
 - Fix: Update Samsung SULDR keyring download to version 4 (old `_2_all.deb` URL returns 404)
