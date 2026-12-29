@@ -1,11 +1,29 @@
 #!/usr/bin/with-contenv bashio
 set -euo pipefail
 
+normalize_subnets() {
+  python3 -c '
+import ipaddress, sys
+seen = set()
+for line in sys.stdin:
+    value = line.strip()
+    if not value:
+        continue
+    try:
+        network = str(ipaddress.ip_network(value, strict=False))
+    except ValueError:
+        continue
+    if network not in seen:
+        seen.add(network)
+        print(network)
+' 2>/dev/null || true
+}
+
 ENABLE_WEB="$(bashio::config 'enable_web_admin')"
 REQUIRE_AUTH="$(bashio::config 'require_auth_on_admin')"
 
 ALLOW_LIST_JSON="$(bashio::config 'admin_allow_subnets')"
-ALLOW_LIST="$(printf '%s\n' "${ALLOW_LIST_JSON}" | xargs || true) 127.0.0.1 172.30.0.0/16"
+ALLOW_LIST="$(printf '%s\n' "${ALLOW_LIST_JSON}" 127.0.0.1 172.30.0.0/16 | normalize_subnets | xargs || true)"
 
 if [ "${ENABLE_WEB}" != "true" ]; then
   bashio::log.info "Web Admin disabled by config"

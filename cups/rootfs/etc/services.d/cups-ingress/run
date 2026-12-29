@@ -3,7 +3,11 @@
 
 set -euo pipefail
 
-PORT="$(bashio::addon.ingress_port)"
+if declare -F bashio::app.ingress_port >/dev/null 2>&1; then
+    PORT="$(bashio::app.ingress_port)"
+else
+    PORT="$(bashio::addon.ingress_port)"
+fi
 if [ -z "${PORT}" ] || [ "${PORT}" = "null" ] || [ "${PORT}" = "0" ]; then
     bashio::log.warning "Unable to determine ingress port, using 8099"
     PORT=8099

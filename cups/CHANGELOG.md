@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.4
+
+- Fix: Normalize and deduplicate `admin_allow_subnets` CIDR entries (e.g. `192.168.68.1/22` becomes `192.168.68.0/22`) and skip invalid entries so `cupsd` starts
+- Fix: Use `bashio::app.ingress_port` when available to remove deprecation warning
+
 ## 1.5.3
 
 - Fix: Use relative nginx redirects (`absolute_redirect off`) so ingress stays inside Home Assistant instead of redirecting browsers directly to the ingress port (403)
