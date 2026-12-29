@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.5
+
+- Fix: Set proper `Content-Type` response headers through nginx so browsers render CUPS HTML instead of downloading it
+
 ## 1.5.4
 
 - Fix: Normalize and deduplicate `admin_allow_subnets` CIDR entries (e.g. `192.168.68.1/22` becomes `192.168.68.0/22`) and skip invalid entries so `cupsd` starts
